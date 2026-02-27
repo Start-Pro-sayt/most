@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мосты Петербурга | Мосты</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo">Мосты Петербурга</div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="bridges.html">Мосты</a></li>
+          <li><a href="facts.html">Интересные факты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Знаменитые мосты Санкт-Петербурга</h1>
+    <p style="font-size: 1.2rem; margin-bottom: 2rem;">Нажмите на любой мост, чтобы узнать его историю и характеристики.</p>
+
+    <div id="bridges-container" class="card-grid">
+      <!-- Карточки будут сгенерированы скриптом -->
+    </div>
+  </main>
+
+  <!-- Модальное окно -->
+  <div id="modal" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-title">Название моста</h2>
+        <button class="modal-close" id="modal-close">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- Содержимое заполняется динамически -->
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Мосты Петербурга | Сайт создан с любовью к городу на Неве</p>
+  </footer>
+
+  <script>
+    // Данные о мостах с указанием файлов изображений
+    const bridges = [
+      {
+        name: 'Дворцовый мост',
+        shortDesc: 'Главный разводной мост через Неву',
+        year: 1916,
+        length: 260,
+        architect: 'А.П. Пшеницкий',
+        fact: 'Разводной пролёт украшен перилами с изображениями гербов города.',
+        image: 'dvor.png'
+      },
+      {
+        name: 'Благовещенский мост',
+        shortDesc: 'Первый постоянный мост через Неву',
+        year: 1850,
+        length: 331,
+        architect: 'В. Стасов, С. Кербедз',
+        fact: 'Изначально назывался Николаевским, затем мостом Лейтенанта Шмидта.',
+        image: 'blag.webp'
+      },
+      {
+        name: 'Троицкий мост',
+        shortDesc: 'Соединяет Петроградскую сторону и центр',
+        year: 1903,
+        length: 582,
+        architect: 'Фирма "Батиньоль"',
+        fact: 'Раньше носил имя Кировского моста.',
+        image: 'troi.jpg'
+      },
+      {
+        name: 'Литейный мост',
+        shortDesc: 'Соединяет Литейный пр. и Выборгскую сторону',
+        year: 1879,
+        length: 396,
+        architect: 'А. Струве',
+        fact: 'При строительстве впервые в мире использован кессонный метод.',
+        image: 'lit.jpg'
+      },
+      {
+        name: 'Мост Александра Невского',
+        shortDesc: 'Самый длинный мост в городе',
+        year: 1965,
+        length: 905.7,
+        architect: 'А.С. Батырев',
+        fact: 'Долгое время оставался самым длинным мостом в СССР.',
+        image: 'alex.jpg'
+      },
+      {
+        name: 'Большеохтинский мост',
+        shortDesc: 'Мост через Неву с высокой аркой',
+        year: 1911,
+        length: 334,
+        architect: 'В. Бернгард',
+        fact: 'Его центральная арка — одна из самых больших в мире (136 м).',
+        image: 'bolsh.jpg'
+      }
+    ];
+
+    // Функция для создания карточек с изображениями
+    function renderBridges() {
+      const container = document.getElementById('bridges-container');
+      container.innerHTML = '';
+      bridges.forEach((bridge, index) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.setAttribute('data-index', index);
+        card.innerHTML = `
+          <div class="card-image">
+            <img src="${bridge.image}" alt="${bridge.name}">
+          </div>
+          <div class="card-content">
+            <h3>${bridge.name}</h3>
+            <p>${bridge.shortDesc}</p>
+          </div>
+        `;
+        card.addEventListener('click', () => openModal(index));
+        container.appendChild(card);
+      });
+    }
+
+    // Открытие модального окна с данными моста
+    function openModal(index) {
+      const bridge = bridges[index];
+      document.getElementById('modal-title').textContent = bridge.name;
+      document.getElementById('modal-body').innerHTML = `
+        <p><strong>Год постройки:</strong> ${bridge.year}</p>
+        <p><strong>Длина:</strong> ${bridge.length} м</p>
+        <p><strong>Архитектор/инженер:</strong> ${bridge.architect}</p>
+        <p><strong>Интересный факт:</strong> ${bridge.fact}</p>
+        <p style="margin-top: 1.5rem; font-style: italic; color: #1e5b7a;">«${bridge.shortDesc}»</p>
+      `;
+      document.getElementById('modal').style.display = 'flex';
+    }
+
+    // Закрытие модального окна
+    document.getElementById('modal-close').addEventListener('click', () => {
+      document.getElementById('modal').style.display = 'none';
+    });
+
+    // Закрытие по клику на фон
+    document.getElementById('modal').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('modal')) {
+        document.getElementById('modal').style.display = 'none';
+      }
+    });
+
+    // Закрытие по Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.getElementById('modal').style.display = 'none';
+      }
+    });
+
+    // Запуск рендера после загрузки страницы
+    renderBridges();
+  </script>
+</body>
+</html>
